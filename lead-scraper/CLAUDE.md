@@ -14,12 +14,13 @@ Dieser Ordner ist zugleich der Claude-Skill `lead-scraper` und ein Arbeitsprojek
 | `pfade/e-commerce/` | Python-Projekt: Nachbau des Clay-Workbooks ECOM 2.0 (Shop-Liste prüfen und anreichern); eigene `CLAUDE.md` und `ABLAUF.md` (Phase 1: Anforderungen klären), Builder für Shop-Profil und Mailtext in `prompts/` |
 | `pfade/videoseiten/` | nach dem Scrape: Video je Lead (Skael), eigene Landingpage im Branding des Nutzers, Hostinger-Server, Versandliste; Ablauf `ABLAUF.md`, Werkzeuge in `werkzeuge/`, Zugänge in `pfade/videoseiten/.env` |
 | `pfade/_vorlage/` | Pflichtenheft für neue Pfade |
-| `werkzeuge/` | `lizenz.py` (Lizenz, Abo, Support-Paket), `sperrliste_abgleich.py` für jede CSV, `wissen_pruefen.py` für die Wissensbibliothek |
+| `werkzeuge/` | `lizenz.py` (Lizenz, Abo, Support-Paket), `sperrliste_abgleich.py` für jede CSV, `update.py` (vor jedem Testlauf und Großlauf: neue Version prüfen und holen, siehe `SKILL.md`), `wissen_pruefen.py` für die Wissensbibliothek |
 
 Konventionen beim Ändern:
 
 - Wissen gehört nach `wissen/`, nicht in Code-Kommentare oder Chats. Neue Erkenntnisse aus einem Lauf, z. B. Fundquoten oder Fehlermuster, dort ergänzen.
 - Jede Tatsache steht an **einer** Stelle. Andere Dateien verweisen dorthin, statt sie zu kopieren (Preise, Quoten, Rechtslage).
+- Version des Pakets steht in `VERSION` (JJJJ-MM-TT, mehrere am Tag `.2`, `.3`). Bei jeder Änderung, die Kunden bekommen sollen, mit dem `CHANGELOG.md`-Eintrag hochsetzen. Daran erkennt `werkzeuge/update.py` neue Versionen.
 - Fakten, die veralten können (Preise, Marktzahlen, Versionen, Rechtslage), bekommen im Dateikopf `**Stand:** JJJJ-MM-TT · **Prüfen bis:** JJJJ-MM-TT`. Wer sie prüft, erneuert beide Daten.
 - Nach jeder Änderung an `wissen/`, `pfade/` oder `SKILL.md`: `python3 werkzeuge/wissen_pruefen.py` ausführen und Fehler beheben. Danach im Paketordner `python3 einrichten.py --nur-zips` (baut Skill-ZIPs und `WISSEN_KOMPLETT.md` neu) und einen Eintrag in `CHANGELOG.md`.
 - Ein neuer Pfad erfüllt `pfade/_vorlage/README.md`. Dazu gehören immer: Interview-Zeile in `wissen/02`, eine eigene `wissen/`-Datei und ein Sperrlisten-Abgleich vor der Ausgabe.
