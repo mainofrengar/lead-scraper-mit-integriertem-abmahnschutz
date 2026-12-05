@@ -325,7 +325,10 @@ process.on("SIGTERM", () => stop("Abbruch (SIGTERM)"));
 const clean = (v) => (v == null ? null : String(v).replace(/[\r\n\t\u00a0]+/g, " ").replace(/\s+/g, " ").trim() || null);
 const markeClean = (s) => norm(s).replace(/^(marke|brand|hersteller|manufacturer)\s+/i, "").trim();
 const markeAnzeige = (v) => clean(String(v ?? "").replace(/^\s*(marke|brand|hersteller|manufacturer)\s*:\s*/i, ""));
-const PLATZHALTER = /^(generic|generisch|unbekannt|unknown|no brand|ohne marke|keine marke|n a|na|none|diverse)$/;
+// placeholder brands Amazon uses for unbranded goods, in several marketplace languages ("Générique", "Genérico" …);
+// accents are removed first, because norm() would turn "é" into a space
+const PLATZHALTER = /^(generic|generique|generico|generiek|generisch|unbranded|unbekannt|unknown|no brand|nobrand|no name|noname|ohne marke|keine marke|sans marque|sin marca|senza marca|n a|na|none|diverse)$/;
+const istPlatzhalter = (roh) => PLATZHALTER.test(markeClean(String(roh ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
 const AMAZON_IDS = new Set(["A3JWKAKR8XB7XF", "ATVPDKIKX0DER", "A1PA6795UKMFR9"]);
 const istAmazon = (id, name) => AMAZON_IDS.has(id) || /^amazon(\.|\s|$)/i.test(String(name ?? "").trim());
 // "50+ gekauft", "1.000+", "1K+", "1.5K+", "2 Tsd.+": with a k/Tsd/Mio suffix the separator is a decimal point
@@ -688,7 +691,7 @@ async function sortimentMessen(id, s) {
     ok++;
     const pa = c.parent_asin ?? it.asin; if (fam.has(pa)) continue; fam.add(pa);
     const mRoh = c.brand || c.manufacturer || "", m = markeClean(mRoh);
-    if (m && !PLATZHALTER.test(m)) { marken.push(m); orig[m] ??= markeAnzeige(mRoh); }
+    if (m && !istPlatzhalter(mRoh)) { marken.push(m); orig[m] ??= markeAnzeige(mRoh); }
     const u = kaeufer(c.sales_volume ?? it.sales_volume), pr = Number(c.price ?? it.price) || 0, r = rangVon(c);
     rp.push({ r: r?.r ?? null, k: r?.k ?? s.hp?.kat ?? null, p: pr || null, u: u ?? null });
     if (u && pr) { umsatzGem += u * pr; famGem++; } else if (pr) preisUngem += pr;
@@ -927,7 +930,7 @@ function exportieren(modell) {
     if (s.status !== "final" || s.exportiert_am) continue;
     if (MASTER_IDS.has(id)) { s.exportiert_am = "schon_im_master"; DELIV.add(id); continue; }
     const k = s.hp, pot = potenzial(k), werbung = [k.asin, ...(s.asins ?? [])].some((a) => S.werbung?.[a]);
-    neu.push([id, [s.firma, s.marke || k.marke, id, `https://www.amazon.de/s?me=${id}&marketplaceID=A1PA6795UKMFR9`, `https://www.amazon.de/sp?seller=${id}`,
+    neu.push([id, [s.firma, (istPlatzhalter(s.marke) ? "" : s.marke) || (istPlatzhalter(k.marke) ? "" : k.marke), id, `https://www.amazon.de/s?me=${id}&marketplaceID=A1PA6795UKMFR9`, `https://www.amazon.de/sp?seller=${id}`,
       k.asin, k.url, k.kat, QUELLE_TXT[k.quelle] ?? k.quelle, s.land, s.adresse_bd ?? s.adresse, k.preis, k.bilder, k.bullets, k.beschr,
       s.kacheln, s.gekappt ? "ja" : "", s.familien, s.portfolio_rev, s.dominanz, s.umsatz, s.umsatz ? s.umsatz * 12 : null, s.umsatz_basis, k.rang, modell.umsatz(s),
       pot.bewertbar ? pot.score : null, pot.hinweise.join(", "), werbung ? "ja (Sponsored-Anzeige gesehen)" : "",

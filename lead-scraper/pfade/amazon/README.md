@@ -162,7 +162,7 @@ CSV-Spalten: Firma · Marke · Seller-ID · Storefront-URL · Verkäuferprofil-U
 Erklärungen zu einzelnen Spalten:
 
 - **Produkte gekappt = ja**: Das Sortiment ist größer als `MAX_KACHELN`. Gezählt wurden nur so viele Produkte. Produktfamilien, Bewertungen und Umsatz sind dann aus der Stichprobe hochgerechnet und eher zu niedrig.
-- **Markenanteil %**: Anteil der 12 Stichproben-Produktfamilien, die die Hauptmarke tragen. Platzhalter wie „Generic“ zählen als „keine Marke“.
+- **Markenanteil %**: Anteil der 12 Stichproben-Produktfamilien, die die Hauptmarke tragen. Platzhalter wie „Generic“ oder „Générique“ zählen als „keine Marke“, die Spalte „Marke“ bleibt dann leer.
 - **Umsatzbasis**: Es gibt vier Fälle.
   - `gemessen`: echte Amazon-Kaufzahlen („X+ gekauft“) × Preis.
   - `gemessen + geschätzt`: Produkte unter Amazons Anzeigeschwelle wurden mit `SCHAETZ_KAEUFER` Käufern im Monat angesetzt.

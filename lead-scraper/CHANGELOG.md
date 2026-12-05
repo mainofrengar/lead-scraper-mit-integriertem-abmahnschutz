@@ -2,13 +2,19 @@
 
 Neueste Einträge oben. Ein Eintrag je Änderung an Wissen, Pfaden oder Werkzeugen: Datum, was sich geändert hat und warum. So sieht jede KI und jeder Mensch, welcher Stand gilt und was neu ist.
 
+## 2026-12-05 (Amazon: Platzhalter-Marken)
+
+- **Händler ohne eigene Marke werden wieder erkannt.** Anlass: Testlauf; Platzhalter mit Akzent wie „Générique“ oder „Genérico“ galten als echte Marke. Ein Händler mit lauter No-Name-Ware kam so mit 100 % Markenanteil durch `MIN_MARKENANTEIL`. Was sich ändert:
+  - Platzhalter werden ohne Akzente geprüft, die Liste umfasst jetzt auch „Générique“, „Genérico“, „Generiek“, „Sans marque“, „Sin marca“, „Senza marca“, „Unbranded“ und „No Name“.
+  - Die Spalte „Marke“ bleibt bei Platzhaltern leer, auch für bereits gespeicherte Produkte.
+
 ## 2026-12-04 (Amazon: Web API, Umsatzband, Updates)
 
 - **Amazon-Pfad für aktuelle Oxylabs-Konten.** Anlass: Neue Oxylabs-Konten haben keinen API-Benutzer mehr, sondern einen Schlüssel (Web API). Was sich ändert:
   - `OXYLABS_API_KEY` in der `.env` (Dashboard → „API Keys“). Ältere Konten mit `OXYLABS_USER`/`OXYLABS_PASS` laufen unverändert weiter (`pfade/amazon/oxylabs.mjs`).
   - Mit der Web API liefert das Verkäuferprofil E-Mail, Telefon, USt-IdNr. und Handelsregister. Bright Data ist nur noch für Verkäufer ohne E-Mail im Profil nötig.
   - Klare Meldungen bei abgelehntem Schlüssel (401) und fehlendem Tarif (402/403) statt Endloswiederholung.
-- **Neue Filter für etablierte Marken.** Anlass: Zielgruppen wie „Marken mit ca. 1 Mio. € Amazon-Umsatz“. Was sich ändert:
+- **Neue Filter für etablierte Marken.** Anlass: Zielgruppen, die nach Umsatzgröße und Markenstärke suchen. Was sich ändert:
   - `UMSATZ_MIN`/`UMSATZ_MAX` (EUR je Monat) als Umsatzband. Klar außerhalb liegende Händler fallen schon an der Listenkachel bzw. der ersten Storefront-Seite raus (`UMSATZ_FRUEH_FAKTOR`, Standard 2), bevor das Sortiment teuer geprüft wird.
   - `SORTIERUNG=bestseller` (auch `relevanz`, `bewertung`): sucht in den meistverkauften Produkten statt in den Neuheiten.
   - `MIN_POTENZIAL` und neue Spalten „Umsatz/Jahr ca. EUR“, „Optimierungspotenzial (0-5)“, „Optimierungshinweise“, „Werbung gesehen“: Schwächen des Hauptprodukts (Bilder, Bulletpoints, A+-Content, Video, Titel).
