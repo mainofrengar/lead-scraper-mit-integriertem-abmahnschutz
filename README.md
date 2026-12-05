@@ -30,6 +30,7 @@ Du brauchst kein Terminal. Alles läuft im Chat mit Claude Code oder Codex.
 |---|---|
 | „Prüf meine Einrichtung“ | Selbsttest: Zugänge, Lizenz, Erreichbarkeit, mit Lösung, wenn etwas fehlt |
 | „Zeig mir mein Abo“ | öffnet den Abschluss (Free) bzw. das Kundenportal mit Rechnungen, Zahlungsart und Kündigung (Abo) |
+| „Gibt es Updates?“ | prüft, ob es eine neue Version gibt, und holt sie. Das passiert auch automatisch vor jedem größeren Lauf. Deine Zugänge, Aufträge und Listen bleiben unverändert |
 | „Ich brauche Support“ | erstellt das Support-Paket und füllt mit dir das Formular auf [ak.consulting/support](https://ak.consulting/support) aus |
 
 **Andere Wege:** In der Claude-App (Chat) die beiden ZIPs aus [`skills/`](skills/) unter Einstellungen → Funktionen → Skills hochladen. Für ChatGPT, Gemini & Co.: [`WISSEN_KOMPLETT.md`](WISSEN_KOMPLETT.md) hochladen und den Start-Prompt aus `lead-scraper/wissen/00_INDEX.md` nutzen.

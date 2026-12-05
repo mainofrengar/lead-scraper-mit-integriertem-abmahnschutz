@@ -10,4 +10,5 @@ Dieses Repository ist ein fertiges Paket für Kunden. Die Kunden arbeiten **nie 
   - „Zeig mir mein Abo“ → `lizenz.py abo` öffnet Checkout (Free) oder Kundenportal (Abo)
   - „Zeig mir meine Lizenz-Kennung“ → `lizenz.py status`, nur die ersten 12 Zeichen nennen
   - „Ich brauche Support“ → `lizenz.py support`, Support-Paket erstellen und die Angaben für ak.consulting/support zusammenstellen
+- **Updates:** Vor jedem Testlauf und Großlauf `lead-scraper/werkzeuge/update.py pruefen` ausführen und eine neue Version holen (Ablauf in `lead-scraper/SKILL.md`, Abschnitt „Updates“). „Gibt es Updates?“ beantwortest du genauso.
 - **Schlüssel** (Skael, OpenAI usw.) gehören nicht in den Chat. Öffne dem Nutzer die passende `.env` im Editor oder lass ihn den Schlüssel dort selbst einfügen.
