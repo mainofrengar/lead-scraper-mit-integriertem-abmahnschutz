@@ -22,7 +22,7 @@ Stand **25.10.2026**, Quelle: <https://www.hostinger.com/de/vps-hosting>
 - Hostinger schreibt dazu: „Preisangaben ohne Mehrwertsteuer“. Alle Tarife werden **im Voraus** für die gewählte Laufzeit bezahlt; der Monatspreis ist der Gesamtpreis geteilt durch die Monate. Den Einstiegspreis gibt es nur bei der längsten Laufzeit. **Den Endbetrag siehst du im Warenkorb, bevor du bezahlst.**
 - Laut Seite: 30 Tage Geld-zurück-Garantie.
 - Preise ändern sich oft. Maßgeblich ist, was im Warenkorb steht.
-- **Wenn du die Videos selbst renderst:** KVM 1 reicht, die Videos entstehen dort eins nach dem anderen. Wie lange das für deine Liste dauert, misst der Agent am Testvideo und sagt es dir vorher. Ein größerer Tarif (KVM 2) rendert schneller, nötig ist er nicht. Platz: ein Video von 2 Minuten braucht grob 20–50 MB, 500 Videos also etwa 10–25 GB der 50 GB. **(Schätzung, nicht gemessen)**
+- **Wenn du die Videos selbst renderst:** KVM 1 reicht, die Videos entstehen dort eins nach dem anderen. Wie lange das für deine Liste dauert, misst der Agent am Testvideo und sagt es dir vorher. Ein größerer Tarif (KVM 2) rendert schneller, nötig ist er nicht. Platz: ein Video von 2 Minuten braucht grob 20–50 MB, 500 Videos also etwa 10–25 GB der 50 GB **(Schätzung, nicht gemessen)**. Der Renderer selbst belegt einmalig knapp 4 GB (gemessen 2026-12-06).
 
 ---
 
