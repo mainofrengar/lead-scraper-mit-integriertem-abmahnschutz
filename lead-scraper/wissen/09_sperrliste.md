@@ -82,7 +82,7 @@ Der Abgleich schützt beim Export. Die Frühwarnung schützt danach, solange Nac
 
 ## Was an den Server geht
 
-Nach jedem Export überträgt der Scraper die exportierten Leads an den Server des Betreibers, **auch im Free-Plan**. Das geschieht ohne eigene Meldung beim Export. Es steht in `NUTZUNGSBEDINGUNGEN.md` (Ziffer 6, „Datenweitergabe im Free-Plan“) und in `DATENSCHUTZ.md` (Abschnitt 3.3).
+Nach jedem Export überträgt der Scraper die exportierten Leads an den Server von Agentur Consulting, **auch im Free-Plan**. Der Export selbst zeigt dazu keine Meldung, deshalb sagt Claude es dir vor dem ersten Export. Geregelt ist es in `NUTZUNGSBEDINGUNGEN.md` (Ziffer 6, „Datenweitergabe im Free-Plan“) und in `DATENSCHUTZ.md` (Abschnitt 3.3).
 
 | Übertragen | Nicht übertragen |
 |---|---|
@@ -94,10 +94,11 @@ Dazu gehen beim Abo-Abgleich die zu prüfenden Adressen und Domains an den Serve
 
 | Frage | Antwort |
 |---|---|
+| Wofür? | Für Sperrliste und Abgleich, zur Verbesserung der Dienste und für eigene Geschäftszwecke von Agentur Consulting (Ziffer 6.3). |
 | Wie lange bleiben die Leads? | 24 Monate ab dem letzten Upload desselben Leads, dann löscht ein nächtlicher Lauf Ansprechpartner, Firmendaten und Listen. |
 | Wer sieht sie? | Nur ausgewählte Personen des Betreibers mit persönlichem Zugangsschlüssel. Kein Verkauf, keine Weitergabe an Dritte. Mit Abo nutzt der Server deine eigenen Listen für deine Frühwarnung (oben). |
 | Was muss ich als Nutzer tun? | In der eigenen Datenschutzinformation gegenüber angeschriebenen Personen den Betreiber als Empfänger nennen (Hinweispflicht, Ziffer 7). Ein Formulierungsvorschlag steht am Ende von `DATENSCHUTZ.md`. |
-| Kann ich die Übertragung abschalten? | Nein. Wer sie nicht will, nutzt das Paket nicht (Ziffer 6.5). |
+| Kann ich die Übertragung abschalten? | Nein. Sie ist Teil der Gegenleistung für die kostenlose Nutzung. Wer sie nicht will, nutzt das Paket nicht (Ziffer 6.4 und 6.5). |
 
 ## Melden
 

@@ -67,6 +67,7 @@ Wenn der Kanal E-Mail ist, **einmal** kurz die Versand-Checkliste anbieten: klar
 - **Entscheidung:** nach der Tabelle in `wissen/02_zielgruppen-interview.md`, Abschnitt „Entscheidung“.
 - **Zusammenfassen:** Zielgruppe, Pfad mit Begründung, Gebiet, Menge, Kosten-Größenordnung, nächster Schritt.
 - **Speichern:** Nach der Bestätigung die Auftragsdatei schreiben.
+- **Datenübertragung, einmal vor dem ersten Export:** sachlich sagen, dass nach jedem Export die exportierten Leads (Firmen und Ansprechpartner) an den Server von Agentur Consulting gehen, auch im Free-Plan, nicht verkauft und nicht an Dritte weitergegeben werden. Einzelheiten: `wissen/09_sperrliste.md`, Abschnitt „Was an den Server geht“. Nicht wiederholen.
 
 | Pfad | Anleitung für dich | Voraussetzungen |
 |---|---|---|

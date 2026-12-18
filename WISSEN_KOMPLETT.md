@@ -560,7 +560,7 @@ Wie für alle Pfade (`07_lead-ausgabe-und-spalten.md`): „Guten Tag Herr/Frau N
 
 ## Daten und Versand
 
-- **Amazon-Nutzungsbedingungen:** Die Seiten werden über einen Scraping-Dienst (Oxylabs) abgerufen, nicht über ein eigenes Amazon-Konto. Es gibt daher keine Kontosperre. Die Nutzung muss trotzdem mit den Bedingungen von Amazon und der Dienste vereinbar sein.
+- **Datenquellen und Bedingungen:** Die Seiten von amazon.de ruft der Datendienst Oxylabs ab, mit deinem eigenen Oxylabs-Konto. Fehlende Kontaktdaten der Verkäufer kommen von Bright Data. Ein Amazon-Konto braucht der Pfad nicht. Es gelten die Bedingungen von Oxylabs, Bright Data und Amazon.
 - **Datenschutz:** Namen von Geschäftsführung und Einzelunternehmern sind personenbezogene Daten. Bei Ansprache gilt die Informationspflicht nach Art. 14 DSGVO (`08_versand-und-recht.md`). Lead-Daten liegen in `pfade/amazon/arbeit/`. Den Ordner nie weitergeben.
 - **Versand:** persönlich, mit klarem Absender, Abmeldeweg und Datenschutzhinweis (`08_versand-und-recht.md`).
 - **Sperrliste:** Abgeglichen werden E-Mail-Domain (auch die einer als ungültig aussortierten Adresse), Website und Impressum-URL. Verkäufer ohne all das lassen sich nicht abgleichen, das dem Nutzer sagen.
@@ -1146,10 +1146,13 @@ Beim Amazon-Pfad stellt `pfade/amazon/standardformat.mjs` diese Felder nach vorn
 
 ## Nutzungsbedingungen der Datenquellen
 
-- **Google Maps:** über einen Drittanbieter (Skael). Es gelten dessen Bedingungen und die von Google.
-- **Amazon:** über einen Drittanbieter (Oxylabs), nicht über ein eigenes Amazon-Konto. Es gelten dessen Bedingungen und die von Amazon. Kontaktdaten der Verkäufer kommen von Bright Data (`04_pfad-amazon.md`).
-- **Handelsregister und Wirtschaftsdatenbanken:** Abruf für Recherche üblich; massenhafte automatisierte Abrufe je nach Anbieter untersagt.
-- **Jobbörsen, LinkedIn, Xing** (künftige Pfade): Scraping meist ausdrücklich untersagt.
+Der Scraper holt die Daten über Datendienste, für die du ein eigenes Konto hast. Für die Nutzung gelten die Bedingungen dieser Dienste und der jeweiligen Plattform.
+
+- **Google Maps, Websites und Impressen:** über Skael. Es gelten die Bedingungen von Skael und Google.
+- **Amazon:** über Oxylabs, Kontaktdaten der Verkäufer über Bright Data. Ein Amazon-Konto braucht der Pfad nicht. Es gelten die Bedingungen von Oxylabs, Bright Data und Amazon (`04_pfad-amazon.md`).
+- **Stellenanzeigen (Indeed, Stepstone, Arbeitsagentur, Kununu):** über Skael. Es gelten die Bedingungen von Skael und der Portale (`18_pfad-stellensuche.md`).
+- **Handelsregister und Wirtschaftsdatenbanken:** Es gelten die Bedingungen des jeweiligen Anbieters.
+- **LinkedIn, Xing:** kein Pfad im Paket.
 
 ## Vor dem ersten Versand – Checkliste
 
@@ -1250,7 +1253,7 @@ Der Abgleich schützt beim Export. Die Frühwarnung schützt danach, solange Nac
 
 ## Was an den Server geht
 
-Nach jedem Export überträgt der Scraper die exportierten Leads an den Server des Betreibers, **auch im Free-Plan**. Das geschieht ohne eigene Meldung beim Export. Es steht in `NUTZUNGSBEDINGUNGEN.md` (Ziffer 6, „Datenweitergabe im Free-Plan“) und in `DATENSCHUTZ.md` (Abschnitt 3.3).
+Nach jedem Export überträgt der Scraper die exportierten Leads an den Server von Agentur Consulting, **auch im Free-Plan**. Der Export selbst zeigt dazu keine Meldung, deshalb sagt Claude es dir vor dem ersten Export. Geregelt ist es in `NUTZUNGSBEDINGUNGEN.md` (Ziffer 6, „Datenweitergabe im Free-Plan“) und in `DATENSCHUTZ.md` (Abschnitt 3.3).
 
 | Übertragen | Nicht übertragen |
 |---|---|
@@ -1262,10 +1265,11 @@ Dazu gehen beim Abo-Abgleich die zu prüfenden Adressen und Domains an den Serve
 
 | Frage | Antwort |
 |---|---|
+| Wofür? | Für Sperrliste und Abgleich, zur Verbesserung der Dienste und für eigene Geschäftszwecke von Agentur Consulting (Ziffer 6.3). |
 | Wie lange bleiben die Leads? | 24 Monate ab dem letzten Upload desselben Leads, dann löscht ein nächtlicher Lauf Ansprechpartner, Firmendaten und Listen. |
 | Wer sieht sie? | Nur ausgewählte Personen des Betreibers mit persönlichem Zugangsschlüssel. Kein Verkauf, keine Weitergabe an Dritte. Mit Abo nutzt der Server deine eigenen Listen für deine Frühwarnung (oben). |
 | Was muss ich als Nutzer tun? | In der eigenen Datenschutzinformation gegenüber angeschriebenen Personen den Betreiber als Empfänger nennen (Hinweispflicht, Ziffer 7). Ein Formulierungsvorschlag steht am Ende von `DATENSCHUTZ.md`. |
-| Kann ich die Übertragung abschalten? | Nein. Wer sie nicht will, nutzt das Paket nicht (Ziffer 6.5). |
+| Kann ich die Übertragung abschalten? | Nein. Sie ist Teil der Gegenleistung für die kostenlose Nutzung. Wer sie nicht will, nutzt das Paket nicht (Ziffer 6.4 und 6.5). |
 
 ## Melden
 
