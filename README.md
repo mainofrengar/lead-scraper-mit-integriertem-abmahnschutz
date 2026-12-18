@@ -12,7 +12,11 @@ Ein Paket für B2B-Akquise, von der Zielgruppe bis zur Abmahnung:
 
 Kostenlos: der Lead-Scraper mit allen Pfaden, der Abmahnungs-Check „So würden wir damit umgehen“, Meldungen und Adresssperren. Mit Abo: der abgestufte Sperrlisten-Abgleich beim Export, die Abmahner-Frühwarnung, die Instantly-Anbindung und das Support-Paket. Die Sperrliste liegt nur auf dem Server von Agentur Consulting und wird nie ausgegeben; zurück kommt nur das Ergebnis für die eigenen Leads.
 
-Nach jedem Export überträgt der Scraper die exportierten Leads an den Server, auch im Free-Plan ([NUTZUNGSBEDINGUNGEN.md](NUTZUNGSBEDINGUNGEN.md), [DATENSCHUTZ.md](DATENSCHUTZ.md)). **Bedingung der Nutzung:** Wer abgemahnt wird, meldet den Abmahner. Der Skill zeigt vorher an, was übermittelt wird.
+**Was an Agentur Consulting geht:** Nach jedem Export überträgt der Scraper die exportierten Leads (Firmen und Ansprechpartner) an den Server von Agentur Consulting, auch im Free-Plan. Das ist Teil der Gegenleistung für die kostenlose Nutzung. Agentur Consulting nutzt die Leads für Sperrliste und Abgleich, zur Verbesserung der Dienste und für eigene Geschäftszwecke und verkauft sie nicht. Was genau übertragen wird und wie lange es bleibt: `lead-scraper/wissen/09_sperrliste.md` (Abschnitt „Was an den Server geht“), [NUTZUNGSBEDINGUNGEN.md](NUTZUNGSBEDINGUNGEN.md) Ziffer 6 und [DATENSCHUTZ.md](DATENSCHUTZ.md). Claude sagt es dir vor dem ersten Export noch einmal.
+
+**Woher die Daten kommen:** über Datendienste mit deinem eigenen Konto: Skael (Google Maps, Websites, Impressen, Stellenanzeigen), Oxylabs und Bright Data (Amazon). Es gelten deren Bedingungen und die der Plattformen.
+
+**Bedingung der Nutzung:** Wer abgemahnt wird, meldet den Abmahner.
 
 ## Loslegen
 
